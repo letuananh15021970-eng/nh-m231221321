@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DA15 - Kế hoạch thích ứng công nghệ & Thị trường lao động Cơ khí</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --blue: #0284c7;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background: var(--accent);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 8rem 1.5rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.2);
+            border: 1px solid var(--accent);
+            color: #fdba74;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 1.2rem;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header .tag {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 0.4rem;
+            font-weight: 800;
+        }
+
+        /* Grid Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            color: var(--blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+        }
+
+        /* SWOT Matrix */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .swot-box {
+            border-radius: 12px;
+            padding: 1.8rem;
+            color: #fff;
+        }
+
+        .swot-s { background: linear-gradient(135deg, #0284c7, #0369a1); }
+        .swot-w { background: linear-gradient(135deg, #64748b, #475569); }
+        .swot-o { background: linear-gradient(135deg, #059669, #047857); }
+        .swot-t { background: linear-gradient(135deg, #ea580c, #c2410c); }
+
+        .swot-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 0.5rem;
+        }
+
+        .swot-box ul {
+            padding-left: 1.2rem;
+        }
+
+        .swot-box li {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        /* Roadmap Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            background: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interactive Checklist */
+        .planner-box {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            height: 14px;
+            margin: 1rem 0 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .task-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .task-item {
+            background: rgba(255,255,255,0.08);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .task-item:hover {
+            background: rgba(255,255,255,0.14);
+        }
+
+        .task-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* Team Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><span>DA15</span> CƠ KHÍ & TƯƠNG LAI</div>
+            <nav>
+                <ul>
+                    <li><a href="#xu-huong">Xu hướng AI</a></li>
+                    <li><a href="#swot">Phân tích SWOT</a></li>
+                    <li><a href="#lo-trinh">Lộ trình học tập</a></li>
+                    <li><a href="#tuong-tac">Đánh giá năng lực</a></li>
+                    <li><a href="#nhom">Nhóm thực hiện</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-badge">HỌC PHẦN: TƯ DUY VÀ KỸ NĂNG HỢP TÁC CHUYÊN NGHIỆP (LỚP 104262)</div>
+        <h1>Kế Hoạch Thích Ứng Với Thay Đổi Công Nghệ Và Thị Trường Lao Động Ngành Cơ Khí</h1>
+        <p>Phân tích tác động của Trí tuệ nhân tạo (AI), tự động hóa CNC và xây dựng lộ trình học tập suốt đời cho sinh viên Công nghệ Kỹ thuật Cơ khí – UTEHY.</p>
+        <div class="hero-meta">
+            <span><strong>GVHD:</strong> ThS. Phương Lê Ngọc</span>
+            <span>|</span>
+            <span><strong>Nhóm trưởng:</strong> Lê Tuấn Anh (10426005)</span>
+            <span>|</span>
+            <span><strong>Chuyên ngành:</strong> Công nghệ Kỹ thuật Cơ khí</span>
+        </div>
+        <a href="#xu-huong" class="btn">Khám phá nội dung dự án</a>
+    </div>
+
+    <section id="xu-huong">
+        <div class="section-header">
+            <span class="tag">Chương 2 • Bối cảnh chuyển dịch</span>
+            <h2>Tác Động Của Công Nghệ, AI & Thị Trường Lao Động</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">01</div>
+                <h3>Thiết Kế Tạo Sinh (Generative Design)</h3>
+                <p>AI tích hợp trong SolidWorks, NX, Fusion tự động đề xuất hàng trăm phương án kết cấu tối ưu về độ bền và khối lượng dựa trên điều kiện tải trọng thực tế.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">02</div>
+                <h3>Gia Công CNC & Robot Tự Động</h3>
+                <p>Chuyển dịch từ máy cơ sang trung tâm gia công CNC nhiều trục kết hợp cánh tay robot cấp phôi, tối ưu đường chạy dao và dự đoán độ mòn dao cụ bằng cảm biến IoT.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">03</div>
+                <h3>Nhu Cầu Nhân Lực FDI Chất Lượng Cao</h3>
+                <p>Các khu công nghiệp tại Hưng Yên, Bắc Ninh khát nhân lực đọc tốt bản vẽ kỹ thuật, lập trình CAD/CAM, quản lý chất lượng QA/QC và giao tiếp tiếng Nhật/Anh.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="swot">
+        <div class="section-header">
+            <span class="tag">Chương 3 • Nhận diện bản thân</span>
+            <h2>Ma Trận SWOT Của Sinh Viên Ngành Cơ Khí</h2>
+        </div>
+        <div class="swot-grid">
+            <div class="swot-box swot-s">
+                <h3>Điểm Mạnh (Strengths)</h3>
+                <ul>
+                    <li>Được đào tạo bài bản tại môi trường kỹ thuật thực hành UTEHY.</li>
+                    <li>Tư duy logic kỹ thuật tốt, tiếp cận phần mềm số nhanh.</li>
+                    <li>Sức trẻ, tinh thần chịu khó và bền bỉ với nghề.</li>
+                </ul>
+            </div>
+            <div class="swot-box swot-w">
+                <h3>Điểm Yếu (Weaknesses)</h3>
+                <ul>
+                    <li>Kinh nghiệm thực chiến tại xưởng doanh nghiệp còn ít ở năm đầu.</li>
+                    <li>Trình độ ngoại ngữ kỹ thuật chưa đồng đều.</li>
+                    <li>Dễ lệ thuộc công cụ AI nếu thiếu kiến thức nền tảng.</li>
+                </ul>
+            </div>
+            <div class="swot-box swot-o">
+                <h3>Cơ Hội (Opportunities)</h3>
+                <ul>
+                    <li>Nhu cầu tuyển dụng kỹ sư cơ khí rất lớn tại địa phương và Nhật Bản.</li>
+                    <li>AI hỗ trợ rút ngắn thời gian tra cứu tiêu chuẩn, mã G-code mẫu.</li>
+                    <li>Nhiều chương trình liên kết thực tập hưởng lương tại doanh nghiệp.</li>
+                </ul>
+            </div>
+            <div class="swot-box swot-t">
+                <h3>Thách Thức (Threats)</h3>
+                <ul>
+                    <li>Nguy cơ bị thay thế nếu chỉ biết đứng máy thao tác lặp lại.</li>
+                    <li>Công nghệ phần mềm cập nhật liên tục đòi hỏi tự học cao.</li>
+                    <li>Kỷ luật công nghiệp và tiêu chuẩn 5S/Kaizen rất khắt khe.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="lo-trinh">
+        <div class="section-header">
+            <span class="tag">Chương 4 • Mô hình học tập 70 - 20 - 10</span>
+            <h2>Lộ Trình Học Tập Suốt Đời Của Sinh Viên Cơ Khí</h2>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'gd1')">Giai đoạn 1: Năm 1 – Năm 2</button>
+            <button class="tab-btn" onclick="openTab(event, 'gd2')">Giai đoạn 2: Năm 3 – Năm 4</button>
+            <button class="tab-btn" onclick="openTab(event, 'gd3')">Giai đoạn 3: Sau tốt nghiệp</button>
+        </div>
+
+        <div id="gd1" class="tab-content active">
+            <h3>Xây Dựng Nền Móng Vững Chắc (Năm 1 – Năm 2)</h3>
+            <p style="margin: 0.8rem 0;"><strong>Mục tiêu:</strong> Nắm chắc nguyên lý cắt gọt, đọc bản vẽ kỹ thuật và hình thành thói quen học ngoại ngữ mỗi ngày.</p>
+            <ul style="padding-left: 1.5rem;">
+                <li>Thành thạo đọc và lập bản vẽ 2D trên AutoCAD, nắm vững dung sai – lắp ghép.</li>
+                <li>Thực hành nghiêm túc nguội, hàn, tiện cơ, phay cơ tại xưởng trường để hiểu bản chất vật liệu.</li>
+                <li>Duy trì học ngoại ngữ (Tiếng Nhật hoặc Tiếng Anh) tối thiểu 45–60 phút/ngày.</li>
+                <li>Rèn luyện kỹ năng tin học văn phòng và làm việc nhóm theo Agile.</li>
+            </ul>
+        </div>
+
+        <div id="gd2" class="tab-content">
+            <h3>Chuyên Sâu Công Nghệ & Thực Chiến Doanh Nghiệp (Năm 3 – Năm 4)</h3>
+            <p style="margin: 0.8rem 0;"><strong>Mục tiêu:</strong> Làm chủ bộ công cụ CAD/CAM/CNC và tích lũy kinh nghiệm thực tế tại nhà máy.</p>
+            <ul style="padding-left: 1.5rem;">
+                <li>Thiết kế chi tiết và lắp ráp 3D thành thạo trên SolidWorks / NX; xuất chương trình gia công trên Mastercam.</li>
+                <li>Vận hành thành thạo máy phay/tiện CNC và biết ứng dụng AI để tối ưu chế độ cắt.</li>
+                <li>Thực tập tại các công ty cơ khí chính xác tại Hưng Yên, Bắc Ninh để rèn tác phong 5S, Kaizen.</li>
+                <li>Đạt chứng chỉ ngoại ngữ đầu ra (tương đương N4/N3 tiếng Nhật hoặc B1/TOEIC).</li>
+            </ul>
+        </div>
+
+        <div id="gd3" class="tab-content">
+            <h3>Phát Triển Sự Nghiệp & Thích Ứng Công Nghệ Mới (Sau tốt nghiệp)</h3>
+            <p style="margin: 0.8rem 0;"><strong>Mục tiêu:</strong> Trở thành kỹ sư cơ khí đa năng, làm chủ tự động hóa và quản trị sản xuất.</p>
+            <ul style="padding-left: 1.5rem;">
+                <li>Cập nhật công nghệ tích hợp: Robot công nghiệp, in 3D kim loại, hệ thống MES quản lý nhà máy thông minh.</li>
+                <li>Học bổ sung kỹ năng quản lý dự án và sản xuất tinh gọn (Lean Manufacturing).</li>
+                <li>Áp dụng chu trình PDCA (Plan – Do – Check – Act) để đánh giá và nâng cấp bản thân định kỳ hàng năm.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="tuong-tac">
+        <div class="planner-box">
+            <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Bảng Tự Đánh Giá Mức Độ Sẵn Sàng Thích Ứng</h2>
+            <p style="color: #cbd5e1;">Đánh dấu các kỹ năng bạn đã trang bị để kiểm tra mức độ sẵn sàng gia nhập thị trường lao động cơ khí 4.0:</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="progressText" style="font-weight: 700; margin-bottom: 1.5rem; color: #fdba74;">Mức độ sẵn sàng hiện tại: 0%</p>
+
+            <div class="task-list">
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Đọc hiểu thành thạo bản vẽ kỹ thuật 2D & dung sai</label>
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Sử dụng cơ bản phần mềm AutoCAD / SolidWorks</label>
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Nắm vững nguyên lý tiện cơ / phay cơ tại xưởng</label>
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Biết ứng dụng AI hỗ trợ tra cứu & lập kế hoạch</label>
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Có lộ trình học tiếng Nhật / tiếng Anh hàng ngày</label>
+                <label class="task-item"><input type="checkbox" class="skill-check" onchange="updateProgress()"> Thành thạo kỹ năng làm việc nhóm & tin học văn phòng</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="nhom">
+        <div class="section-header">
+            <span class="tag">Chương 1 • Tổ chức thực hiện</span>
+            <h2>Danh Sách Thành Viên & Phân Công Nhiệm Vụ</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Họ và tên</th>
+                    <th>Mã sinh viên</th>
+                    <th>Vai trò & Nhiệm vụ chính</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><strong>Lê Tuấn Anh</strong></td>
+                    <td>10426005</td>
+                    <td>Nhóm trưởng – Điều phối Sprint, viết nội dung chuyên môn Cơ khí & thiết kế Web.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>[Thành viên 2]</td>
+                    <td>[Mã SV]</td>
+                    <td>Thu thập dữ liệu thị trường lao động & phân tích tác động của AI.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>[Thành viên 3]</td>
+                    <td>[Mã SV]</td>
+                    <td>Xây dựng ma trận SWOT & khung năng lực KSA người lao động.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>[Thành viên 4]</td>
+                    <td>[Mã SV]</td>
+                    <td>Thiết kế lộ trình học tập suốt đời 70-20-10 & bảng KPIs PDCA.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>[Thành viên 5]</td>
+                    <td>[Mã SV]</td>
+                    <td>Biên tập định dạng Word chuẩn 14pt, thiết kế 11 Slide & in ấn nộp bài.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p><strong>Dự án kết thúc học phần: Tư duy và Kỹ năng hợp tác chuyên nghiệp (Lớp 104262)</strong></p>
+        <p style="margin-top: 0.4rem;">Trường Đại học Sư phạm Kỹ thuật Hưng Yên (UTEHY) • Năm học 2026</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabId) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+            const btns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.skill-check');
+            const checked = document.querySelectorAll('.skill-check:checked').length;
+            const percent = Math.round((checked / checkboxes.length) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').innerText = 'Mức độ sẵn sàng hiện tại: ' + percent + '%';
+        }
+    </script>
+</body>
+</html>
